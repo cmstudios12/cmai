@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>CM AI — Sign in</title>
+<meta name="theme-color" content="#07070a">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+  --bg:#07070a;
+  --surface:#0d0d13;
+  --surface2:#12121a;
+  --surface3:#181821;
+  --text:#f6f6f8;
+  --muted:#8b8b99;
+  --muted2:#60606d;
+  --line:rgba(255,255,255,.09);
+  --purple:#8b5cf6;
+  --purple2:#6d3df0;
+  --violet:#b4a0ff;
+  --red:#ff6b81;
+  --green:#67e8a5;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html,body{min-height:100%}
+
+body{
+  font-family:"DM Sans",sans-serif;
+  color:var(--text);
+  background:var(--bg);
+}
+
+button,input{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+.auth-page{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+}
+
+/* LEFT */
+
+.visual{
+  position:relative;
+  min-height:100vh;
+  overflow:hidden;
+  padding:45px 55px;
+  display:flex;
+  flex-direction:column;
+  background:
+    radial-gradient(circle at 45% 40%,rgba(124,58,237,.16),transparent 27%),
+    radial-gradient(circle at 80% 80%,rgba(91,33,182,.08),transparent 25%),
+    #09090d;
+  border-right:1px solid var(--line);
+}
+
+.grid{
+  position:absolute;
+  inset:0;
+  opacity:.18;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:46px 46px;
+  mask-image:linear-gradient(to bottom,black,transparent 90%);
+}
+
+.brand{
+  position:relative;
+  z-index:3;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  width:max-content;
+  font-family:"Manrope",sans-serif;
+  font-size:20px;
+  font-weight:800;
+}
+
+.brand-mark{
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:linear-gradient(145deg,#a78bfa,#6d3df0);
+  box-shadow:0 10px 35px rgba(109,61,240,.22);
+}
+
+.brand-mark svg{width:20px}
+
+.brand-ai{color:#b9a8ff}
+
+.visual-center{
+  position:relative;
+  z-index:2;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  max-width:600px;
+}
+
+.ai-core{
+  width:100px;
+  height:100px;
+  border-radius:31px;
+  display:grid;
+  place-items:center;
+  margin-bottom:35px;
+  position:relative;
+  background:
+    radial-gradient(circle at 35% 25%,#c4b5fd,#8b5cf6 35%,#4c1d95 75%);
+  box-shadow:
+    0 0 60px rgba(124,58,237,.22),
+    0 0 130px rgba(91,33,182,.13);
+}
+
+.ai-core:after{
+  content:"";
+  position:absolute;
+  inset:-20px;
+  border:1px solid rgba(167,139,250,.12);
+  border-radius:40px;
+  animation:pulse 4s ease-in-out infinite;
+}
+
+.ai-core svg{width:43px}
+
+@keyframes pulse{
+  50%{transform:scale(1.08);opacity:.4}
+}
+
+.visual h1{
+  font-family:"Manrope",sans-serif;
+  font-size:clamp(44px,5vw,70px);
+  line-height:1.03;
+  letter-spacing:-4px;
+  max-width:570px;
+}
+
+.visual h1 span{
+  color:#aa96ff;
+}
+
+.visual-copy{
+  margin-top:23px;
+  max-width:510px;
+  color:#898995;
+  font-size:16px;
+  line-height:1.75;
+}
+
+.mini-features{
+  margin-top:38px;
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+}
+
+.mini-feature{
+  padding:9px 12px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.02);
+  color:#888894;
+  font-size:12px;
+}
+
+.visual-footer{
+  position:relative;
+  z-index:2;
+  color:#50505c;
+  font-size:11px;
+}
+
+/* RIGHT */
+
+.auth-side{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:50px;
+  position:relative;
+}
+
+.mobile-brand{
+  display:none;
+}
+
+.auth-container{
+  width:100%;
+  max-width:430px;
+}
+
+.back{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  color:#71717e;
+  font-size:13px;
+  margin-bottom:42px;
+  transition:.2s;
+}
+
+.back:hover{color:white}
+.back svg{width:15px}
+
+.auth-header{
+  margin-bottom:30px;
+}
+
+.auth-header h2{
+  font-family:"Manrope",sans-serif;
+  font-size:34px;
+  letter-spacing:-1.7px;
+  font-weight:650;
+}
+
+.auth-header p{
+  color:#797986;
+  margin-top:10px;
+  line-height:1.6;
+  font-size:14px;
+}
+
+.tabs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5px;
+  padding:5px;
+  background:#0e0e14;
+  border:1px solid var(--line);
+  border-radius:13px;
+  margin-bottom:28px;
+}
+
+.tab{
+  height:40px;
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  color:#686875;
+  font-size:13px;
+  transition:.2s;
+}
+
+.tab.active{
+  background:#1a1a22;
+  color:#f5f5f7;
+}
+
+.form{
+  display:none;
+}
+
+.form.active{display:block}
+
+.field{
+  margin-bottom:17px;
+}
+
+.field label{
+  display:block;
+  margin-bottom:8px;
+  color:#aaaab5;
+  font-size:12px;
+  font-weight:500;
+}
+
+.input-wrap{
+  height:52px;
+  display:flex;
+  align-items:center;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:#0d0d13;
+  transition:.2s;
+}
+
+.input-wrap:focus-within{
+  border-color:rgba(167,139,250,.45);
+  box-shadow:0 0 0 3px rgba(124,58,237,.07);
+}
+
+.input-icon{
+  width:45px;
+  display:grid;
+  place-items:center;
+  color:#575764;
+  flex:0 0 auto;
+}
+
+.input-icon svg{
+  width:17px;
+  height:17px;
+}
+
+.input-wrap input{
+  flex:1;
+  min-width:0;
+  height:100%;
+  border:0;
+  outline:0;
+  color:white;
+  background:transparent;
+  font-size:14px;
+}
+
+.input-wrap input::placeholder{
+  color:#4e4e59;
+}
+
+.password-toggle{
+  width:45px;
+  height:100%;
+  border:0;
+  background:transparent;
+  color:#62626e;
+  display:grid;
+  place-items:center;
+}
+
+.password-toggle:hover{color:#aaaab5}
+.password-toggle svg{width:17px}
+
+.password-info{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:7px;
+  margin:-6px 0 18px;
+}
+
+.rule{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  color:#555560;
+  font-size:10px;
+}
+
+.rule-dot{
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#44444e;
+}
+
+.rule.valid{color:#76dca2}
+.rule.valid .rule-dot{background:#67e8a5}
+
+.row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin:2px 0 22px;
+}
+
+.remember{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:#777783;
+  font-size:12px;
+}
+
+.remember input{
+  accent-color:#8b5cf6;
+}
+
+.text-button{
+  border:0;
+  background:transparent;
+  color:#a994ff;
+  font-size:12px;
+}
+
+.text-button:hover{color:#c2b4ff}
+
+.submit{
+  width:100%;
+  height:52px;
+  border:0;
+  border-radius:13px;
+  color:white;
+  font-weight:600;
+  background:linear-gradient(135deg,#8b5cf6,#6d3df0);
+  box-shadow:0 12px 35px rgba(109,61,240,.18);
+  transition:.2s;
+}
+
+.submit:hover:not(:disabled){
+  transform:translateY(-1px);
+  box-shadow:0 15px 42px rgba(109,61,240,.25);
+}
+
+.submit:disabled{
+  opacity:.6;
+  cursor:not-allowed;
+}
+
+.terms{
+  margin-top:17px;
+  color:#555561;
+  font-size:10px;
+  line-height:1.6;
+  text-align:center;
+}
+
+.terms a{color:#7d7d8a}
+
+.message{
+  display:none;
+  margin-bottom:18px;
+  padding:12px 13px;
+  border-radius:11px;
+  font-size:12px;
+  line-height:1.5;
+}
+
+.message.show{display:block}
+
+.message.error{
+  background:rgba(255,107,129,.07);
+  border:1px solid rgba(255,107,129,.18);
+  color:#ff9aaa;
+}
+
+.message.success{
+  background:rgba(103,232,165,.07);
+  border:1px solid rgba(103,232,165,.16);
+  color:#86eeb0;
+}
+
+/* FORGOT */
+
+.forgot-view{
+  display:none;
+}
+
+.forgot-view.active{
+  display:block;
+}
+
+.forgot-icon,
+.verify-icon{
+  width:58px;
+  height:58px;
+  border-radius:18px;
+  display:grid;
+  place-items:center;
+  margin-bottom:25px;
+  background:rgba(124,58,237,.09);
+  border:1px solid rgba(167,139,250,.13);
+  color:#a78bfa;
+}
+
+.forgot-icon svg,
+.verify-icon svg{width:25px}
+
+/* VERIFY */
+
+.verify-view{
+  display:none;
+  text-align:center;
+}
+
+.verify-view.active{display:block}
+
+.verify-icon{
+  margin:0 auto 24px;
+}
+
+.verify-view h2{
+  font-family:"Manrope",sans-serif;
+  font-size:29px;
+  letter-spacing:-1.2px;
+}
+
+.verify-view p{
+  margin:12px auto 25px;
+  color:#797986;
+  max-width:360px;
+  line-height:1.65;
+  font-size:13px;
+}
+
+.verify-email{
+  color:#b8a8ff;
+}
+
+/* LOADER */
+
+.loading-overlay{
+  position:fixed;
+  inset:0;
+  z-index:999;
+  background:rgba(7,7,10,.86);
+  backdrop-filter:blur(10px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+
+.loading-overlay.show{display:flex}
+
+.loader-box{text-align:center}
+
+.loader{
+  width:45px;
+  height:45px;
+  margin:auto;
+  border-radius:50%;
+  border:3px solid rgba(255,255,255,.08);
+  border-top-color:#9f82ff;
+  animation:spin .8s linear infinite;
+}
+
+.loader-box p{
+  margin-top:15px;
+  color:#888894;
+  font-size:12px;
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+
+@media(max-width:900px){
+  .auth-page{grid-template-columns:1fr}
+  .visual{display:none}
+
+  .auth-side{
+    padding:35px 22px;
+    align-items:flex-start;
+  }
+
+  .mobile-brand{
+    display:flex;
+    margin-bottom:45px;
+  }
+
+  .auth-container{
+    max-width:470px;
+    margin:auto;
+  }
+
+  .back{margin-bottom:30px}
+}
+
+@media(max-width:480px){
+  .auth-side{padding:25px 17px 40px}
+  .auth-header h2{font-size:29px}
+  .password-info{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="auth-page">
+
+  <section class="visual">
+
+    <div class="grid"></div>
+
+    <a class="brand" href="index.html">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7">
+          <path d="M12 3v18M3 12h18"/>
+          <path d="M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
+        </svg>
+      </span>
+      <span>CM <span class="brand-ai">AI</span></span>
+    </a>
+
+    <div class="visual-center">
+
+      <div class="ai-core">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+          <path d="M12 2v20M2 12h20"/>
+          <path d="M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/>
+          <circle cx="12" cy="12" r="4"/>
+        </svg>
+      </div>
+
+      <h1>
+        One account.<br>
+        <span>A world of ideas.</span>
+      </h1>
+
+      <p class="visual-copy">
+        Your CM AI account keeps your conversations, ideas and projects
+        connected wherever you continue working.
+      </p>
+
+      <div class="mini-features">
+        <span class="mini-feature">CM Chat</span>
+        <span class="mini-feature">CM Study</span>
+        <span class="mini-feature">CM Business</span>
+        <span class="mini-feature">CM Code</span>
+        <span class="mini-feature">CM Write</span>
+      </div>
+
+    </div>
+
+    <div class="visual-footer">
+      © <span class="year"></span> Creative Media Studios
+    </div>
+
+  </section>
+
+
+  <section class="auth-side">
+
+    <div class="auth-container">
+
+      <a class="brand mobile-brand" href="index.html">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7">
+            <path d="M12 3v18M3 12h18"/>
+            <path d="M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
+          </svg>
+        </span>
+        <span>CM <span class="brand-ai">AI</span></span>
+      </a>
+
+      <div id="mainAuth">
+
+        <a href="index.html" class="back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M11 18l-6-6 6-6"/>
+          </svg>
+          Back to CM AI
+        </a>
+
+        <div class="auth-header">
+          <h2 id="authTitle">Welcome back</h2>
+          <p id="authDescription">
+            Sign in to continue your conversations and projects.
+          </p>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" id="loginTab" type="button">
+            Sign in
+          </button>
+          <button class="tab" id="registerTab" type="button">
+            Create account
+          </button>
+        </div>
+
+        <div id="globalMessage" class="message"></div>
+
+        <!-- LOGIN -->
+
+        <form id="loginForm" class="form active">
+
+          <div class="field">
+            <label for="loginEmail">Email address</label>
+
+            <div class="input-wrap">
+              <div class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 4h16v16H4z"/>
+                  <path d="m4 6 8 7 8-7"/>
+                </svg>
+              </div>
+
+              <input
+                id="loginEmail"
+                type="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="loginPassword">Password</label>
+
+            <div class="input-wrap">
+
+              <div class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="4" y="10" width="16" height="10" rx="2"/>
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                </svg>
+              </div>
+
+              <input
+                id="loginPassword"
+                type="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              >
+
+              <button class="password-toggle" type="button" data-target="loginPassword" aria-label="Show password">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/>
+                  <circle cx="12" cy="12" r="2.5"/>
+                </svg>
+              </button>
+
+            </div>
+          </div>
+
+          <div class="row">
+            <label class="remember">
+              <input type="checkbox" id="rememberMe" checked>
+              Keep me signed in
+            </label>
+
+            <button id="forgotButton" class="text-button" type="button">
+              Forgot password?
+            </button>
+          </div>
+
+          <button class="submit" id="loginSubmit" type="submit">
+            Sign in to CM AI
+          </button>
+
+        </form>
+
+
+        <!-- REGISTER -->
+
+        <form id="registerForm" class="form">
+
+          <div class="field">
+            <label for="fullName">Full name</label>
+
+            <div class="input-wrap">
+              <div class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="8" r="4"/>
+                  <path d="M4 21a8 8 0 0 1 16 0"/>
+                </svg>
+              </div>
+
+              <input
+                id="fullName"
+                type="text"
+                placeholder="Your full name"
+                autocomplete="name"
+                minlength="2"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="registerEmail">Email address</label>
+
+            <div class="input-wrap">
+              <div class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 4h16v16H4z"/>
+                  <path d="m4 6 8 7 8-7"/>
+                </svg>
+              </div>
+
+              <input
+                id="registerEmail"
+                type="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="registerPassword">Create password</label>
+
+            <div class="input-wrap">
+
+              <div class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="4" y="10" width="16" height="10" rx="2"/>
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                </svg>
+              </div>
+
+              <input
+                id="registerPassword"
+                type="password"
+                placeholder="Create a strong password"
+                autocomplete="new-password"
+                minlength="8"
+                required
+              >
+
+              <button class="password-toggle" type="button" data-target="registerPassword" aria-label="Show password">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/>
+                  <circle cx="12" cy="12" r="2.5"/>
+                </svg>
+              </button>
+
+            </div>
+          </div>
+
+          <div class="password-info">
+            <div class="rule" id="ruleLength">
+              <span class="rule-dot"></span>
+              8+ characters
+            </div>
+
+            <div class="rule" id="ruleNumber">
+              <span class="rule-dot"></span>
+              Contains a number
+            </div>
+
+            <div class="rule" id="ruleUpper">
+              <span class="rule-dot"></span>
+              Uppercase letter
+            </div>
+
+            <div class="rule" id="ruleLower">
+              <span class="rule-dot"></span>
+              Lowercase letter
+            </div>
+          </div>
+
+          <button class="submit" id="registerSubmit" type="submit">
+            Create my CM AI account
+          </button>
+
+          <p class="terms">
+            By creating an account you agree to the CM AI Terms of Use
+            and Privacy Policy.
+          </p>
+
+        </form>
+
+      </div>
+
+
+      <!-- FORGOT PASSWORD -->
+
+      <div class="forgot-view" id="forgotView">
+
+        <button class="text-button" id="forgotBack" type="button" style="margin-bottom:35px">
+          ← Back to sign in
+        </button>
+
+        <div class="forgot-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 4h16v16H4z"/>
+            <path d="m4 6 8 7 8-7"/>
+          </svg>
+        </div>
+
+        <div class="auth-header">
+          <h2>Reset your password</h2>
+          <p>
+            Enter your email and we'll send you a secure password reset link.
+          </p>
+        </div>
+
+        <div id="forgotMessage" class="message"></div>
+
+        <form id="forgotForm">
+
+          <div class="field">
+            <label for="forgotEmail">Email address</label>
+
+            <div class="input-wrap">
+              <div class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 4h16v16H4z"/>
+                  <path d="m4 6 8 7 8-7"/>
+                </svg>
+              </div>
+
+              <input
+                id="forgotEmail"
+                type="email"
+                placeholder="you@example.com"
+                required
+              >
+            </div>
+          </div>
+
+          <button class="submit" type="submit">
+            Send reset link
+          </button>
+
+        </form>
+
+      </div>
+
+
+      <!-- VERIFY EMAIL -->
+
+      <div class="verify-view" id="verifyView">
+
+        <div class="verify-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 4h16v16H4z"/>
+            <path d="m4 6 8 7 8-7"/>
+            <path d="m8 13 2.5 2.5L16 10"/>
+          </svg>
+        </div>
+
+        <h2>Check your inbox</h2>
+
+        <p>
+          We've sent a verification link to
+          <strong class="verify-email" id="verifyEmail"></strong>.
+          Verify your email to activate your CM AI account.
+        </p>
+
+        <button class="submit" id="verifyLoginButton" type="button">
+          Back to sign in
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
+
+
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loader-box">
+    <div class="loader"></div>
+    <p id="loadingText">Connecting to CM AI...</p>
+  </div>
+</div>
+
+
+<script>
+/* ==========================================================
+   CM AI — SUPABASE
+========================================================== */
+
+const SUPABASE_URL =
+  "https://zydcqxmovcirmqdpfmim.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_Glz5v-9JjYy3uZi2DKTE4w_2pOX-fh1";
+
+const { createClient } = supabase;
+
+const cmSupabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY,
+  {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
+  }
+);
+
+
+/* ==========================================================
+   ELEMENTS
+========================================================== */
+
+const mainAuth = document.getElementById("mainAuth");
+
+const loginTab = document.getElementById("loginTab");
+const registerTab = document.getElementById("registerTab");
+
+const loginForm = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
+
+const authTitle = document.getElementById("authTitle");
+const authDescription =
+  document.getElementById("authDescription");
+
+const globalMessage =
+  document.getElementById("globalMessage");
+
+const forgotView =
+  document.getElementById("forgotView");
+
+const verifyView =
+  document.getElementById("verifyView");
+
+const loadingOverlay =
+  document.getElementById("loadingOverlay");
+
+const loadingText =
+  document.getElementById("loadingText");
+
+
+/* ==========================================================
+   HELPERS
+========================================================== */
+
+function showLoading(text = "Please wait...") {
+  loadingText.textContent = text;
+  loadingOverlay.classList.add("show");
+}
+
+function hideLoading() {
+  loadingOverlay.classList.remove("show");
+}
+
+function showMessage(element, text, type = "error") {
+  element.textContent = text;
+  element.className = `message ${type} show`;
+}
+
+function clearMessage(element) {
+  element.textContent = "";
+  element.className = "message";
+}
+
+function friendlyError(error) {
+
+  const message =
+    error?.message || "Something went wrong.";
+
+  const lower = message.toLowerCase();
+
+  if (
+    lower.includes("invalid login credentials")
+  ) {
+    return "The email or password you entered is incorrect.";
+  }
+
+  if (
+    lower.includes("email not confirmed")
+  ) {
+    return "Please verify your email before signing in.";
+  }
+
+  if (
+    lower.includes("user already registered")
+  ) {
+    return "An account with this email already exists.";
+  }
+
+  if (
+    lower.includes("password")
+  ) {
+    return message;
+  }
+
+  return message;
+}
+
+
+/* ==========================================================
+   AUTH MODE
+========================================================== */
+
+function switchMode(mode) {
+
+  clearMessage(globalMessage);
+
+  const register = mode === "register";
+
+  loginTab.classList.toggle("active", !register);
+  registerTab.classList.toggle("active", register);
+
+  loginForm.classList.toggle("active", !register);
+  registerForm.classList.toggle("active", register);
+
+  if (register) {
+    authTitle.textContent = "Create your account";
+    authDescription.textContent =
+      "Start using CM AI and keep your ideas and conversations connected.";
+  } else {
+    authTitle.textContent = "Welcome back";
+    authDescription.textContent =
+      "Sign in to continue your conversations and projects.";
+  }
+
+  const url = new URL(window.location.href);
+
+  url.searchParams.set(
+    "mode",
+    register ? "register" : "login"
+  );
+
+  history.replaceState({}, "", url);
+
+}
+
+
+loginTab.addEventListener("click", () => {
+  switchMode("login");
+});
+
+registerTab.addEventListener("click", () => {
+  switchMode("register");
+});
+
+
+/* ==========================================================
+   PASSWORD VISIBILITY
+========================================================== */
+
+document
+  .querySelectorAll(".password-toggle")
+  .forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      const target =
+        document.getElementById(
+          button.dataset.target
+        );
+
+      target.type =
+        target.type === "password"
+          ? "text"
+          : "password";
+
+    });
+
+  });
+
+
+/* ==========================================================
+   PASSWORD STRENGTH
+========================================================== */
+
+const registerPassword =
+  document.getElementById("registerPassword");
+
+const ruleLength =
+  document.getElementById("ruleLength");
+
+const ruleNumber =
+  document.getElementById("ruleNumber");
+
+const ruleUpper =
+  document.getElementById("ruleUpper");
+
+const ruleLower =
+  document.getElementById("ruleLower");
+
+
+function setRule(element, valid) {
+  element.classList.toggle("valid", valid);
+}
+
+function passwordValid(password) {
+
+  const checks = {
+    length: password.length >= 8,
+    number: /\d/.test(password),
+    upper: /[A-Z]/.test(password),
+    lower: /[a-z]/.test(password)
+  };
+
+  setRule(ruleLength, checks.length);
+  setRule(ruleNumber, checks.number);
+  setRule(ruleUpper, checks.upper);
+  setRule(ruleLower, checks.lower);
+
+  return Object.values(checks).every(Boolean);
+}
+
+
+registerPassword.addEventListener(
+  "input",
+  () => passwordValid(registerPassword.value)
+);
+
+
+/* ==========================================================
+   REGISTER
+========================================================== */
+
+registerForm.addEventListener(
+  "submit",
+  async event => {
+
+    event.preventDefault();
+
+    clearMessage(globalMessage);
+
+    const fullName =
+      document.getElementById("fullName")
+        .value.trim();
+
+    const email =
+      document.getElementById("registerEmail")
+        .value.trim()
+        .toLowerCase();
+
+    const password =
+      registerPassword.value;
+
+    if (fullName.length < 2) {
+      showMessage(
+        globalMessage,
+        "Please enter your full name."
+      );
+      return;
+    }
+
+    if (!passwordValid(password)) {
+      showMessage(
+        globalMessage,
+        "Please create a stronger password using all the requirements shown."
+      );
+      return;
+    }
+
+    showLoading("Creating your CM AI account...");
+
+    try {
+
+      /*
+       * IMPORTANT:
+       *
+       * We use the current website location for the
+       * verification redirect.
+       *
+       * When hosted, this becomes for example:
+       *
+       * https://ai.cmstudio.online/app.html
+       */
+
+      const appURL =
+        new URL("app.html", window.location.href)
+          .href;
+
+      const { data, error } =
+        await cmSupabase.auth.signUp({
+          email,
+          password,
+
+          options: {
+
+            data: {
+              full_name: fullName
+            },
+
+            emailRedirectTo: appURL
+          }
+        });
+
+      if (error) throw error;
+
+
+      /*
+       * EMAIL CONFIRMATION ENABLED
+       *
+       * Normally there is no active session until
+       * the user verifies their email.
+       */
+
+      if (!data.session) {
+
+        hideLoading();
+
+        mainAuth.style.display = "none";
+        forgotView.classList.remove("active");
+
+        document.getElementById(
+          "verifyEmail"
+        ).textContent = email;
+
+        verifyView.classList.add("active");
+
+        return;
+      }
+
+
+      /*
+       * If email confirmation is disabled,
+       * Supabase may create a session immediately.
+       */
+
+      window.location.replace("app.html");
+
+    }
+    catch (error) {
+
+      hideLoading();
+
+      showMessage(
+        globalMessage,
+        friendlyError(error)
+      );
+
+    }
+
+  }
+);
+
+
+/* ==========================================================
+   LOGIN
+========================================================== */
+
+loginForm.addEventListener(
+  "submit",
+  async event => {
+
+    event.preventDefault();
+
+    clearMessage(globalMessage);
+
+    const email =
+      document.getElementById("loginEmail")
+        .value.trim()
+        .toLowerCase();
+
+    const password =
+      document.getElementById("loginPassword")
+        .value;
+
+    if (!email || !password) {
+      showMessage(
+        globalMessage,
+        "Enter your email and password."
+      );
+      return;
+    }
+
+    showLoading("Signing you in...");
+
+    try {
+
+      const { data, error } =
+        await cmSupabase.auth
+          .signInWithPassword({
+            email,
+            password
+          });
+
+      if (error) throw error;
+
+      if (!data.session) {
+        throw new Error(
+          "We couldn't create your session."
+        );
+      }
+
+      /*
+       * Part 4 will protect app.html itself too.
+       */
+
+      window.location.replace("app.html");
+
+    }
+    catch (error) {
+
+      hideLoading();
+
+      showMessage(
+        globalMessage,
+        friendlyError(error)
+      );
+
+    }
+
+  }
+);
+
+
+/* ==========================================================
+   FORGOT PASSWORD
+========================================================== */
+
+document
+  .getElementById("forgotButton")
+  .addEventListener("click", () => {
+
+    mainAuth.style.display = "none";
+
+    forgotView.classList.add("active");
+
+    verifyView.classList.remove("active");
+
+    const existingEmail =
+      document.getElementById("loginEmail")
+        .value.trim();
+
+    if (existingEmail) {
+      document.getElementById(
+        "forgotEmail"
+      ).value = existingEmail;
+    }
+
+  });
+
+
+document
+  .getElementById("forgotBack")
+  .addEventListener("click", () => {
+
+    forgotView.classList.remove("active");
+
+    mainAuth.style.display = "";
+
+  });
+
+
+document
+  .getElementById("forgotForm")
+  .addEventListener(
+    "submit",
+    async event => {
+
+      event.preventDefault();
+
+      const message =
+        document.getElementById(
+          "forgotMessage"
+        );
+
+      clearMessage(message);
+
+      const email =
+        document.getElementById(
+          "forgotEmail"
+        )
+        .value
+        .trim()
+        .toLowerCase();
+
+      showLoading("Sending your reset link...");
+
+      try {
+
+        const resetURL =
+          new URL(
+            "reset-password.html",
+            window.location.href
+          ).href;
+
+        const { error } =
+          await cmSupabase.auth
+            .resetPasswordForEmail(
+              email,
+              {
+                redirectTo: resetURL
+              }
+            );
+
+        if (error) throw error;
+
+        hideLoading();
+
+        showMessage(
+          message,
+          "If an account exists for that email, check your inbox for the password reset link.",
+          "success"
+        );
+
+      }
+      catch (error) {
+
+        hideLoading();
+
+        showMessage(
+          message,
+          friendlyError(error)
+        );
+
+      }
+
+    }
+  );
+
+
+/* ==========================================================
+   VERIFY SCREEN → LOGIN
+========================================================== */
+
+document
+  .getElementById("verifyLoginButton")
+  .addEventListener("click", () => {
+
+    verifyView.classList.remove("active");
+
+    mainAuth.style.display = "";
+
+    switchMode("login");
+
+  });
+
+
+/* ==========================================================
+   EXISTING SESSION
+========================================================== */
+
+async function checkExistingSession() {
+
+  /*
+   * If somebody is already logged in and manually
+   * opens auth.html, send them back into CM AI.
+   */
+
+  const { data, error } =
+    await cmSupabase.auth.getSession();
+
+  if (error) {
+    console.warn(error);
+    return;
+  }
+
+  if (data.session) {
+    window.location.replace("app.html");
+  }
+
+}
+
+
+/* ==========================================================
+   START PAGE
+========================================================== */
+
+function initializePage() {
+
+  document
+    .querySelectorAll(".year")
+    .forEach(element => {
+      element.textContent =
+        new Date().getFullYear();
+    });
+
+  const params =
+    new URLSearchParams(
+      window.location.search
+    );
+
+  const mode =
+    params.get("mode");
+
+  switchMode(
+    mode === "register"
+      ? "register"
+      : "login"
+  );
+
+  checkExistingSession();
+
+}
+
+initializePage();
+
+</script>
+
+</body>
+</html>
